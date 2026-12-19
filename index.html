@@ -417,5 +417,39 @@ btn.addEventListener("click",async e=>{
 }
 </script>
 <script data-goatcounter="https://muditm006.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+// Section views: report a section to GoatCounter once per visit, after it has
+// filled most of the screen (or been mostly on screen) for 1.5 seconds.
+(()=>{
+  const names={resume:"Résumé",internships:"Internships",projects:"Projects",coursework:"Coursework",interests:"Interests",contact:"Contact"};
+  const seen=new Set(),queue=[];
+  const send=id=>{
+    const ev={path:"section-"+id,title:"Viewed section: "+names[id],event:true};
+    if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count(ev); else queue.push(ev);
+  };
+  const flush=setInterval(()=>{
+    if(!(window.goatcounter&&window.goatcounter.count)) return;
+    while(queue.length) window.goatcounter.count(queue.shift());
+  },1000);
+  setTimeout(()=>clearInterval(flush),60000);
+  // Check twice a second which sections are on screen (cheap: six elements),
+  // and stop once every section has been counted.
+  const since={};
+  const tick=setInterval(()=>{
+    if(document.visibilityState!=="visible") return;
+    const now=Date.now();
+    for(const id in names){
+      if(seen.has(id)) continue;
+      const el=document.getElementById(id); if(!el) continue;
+      const r=el.getBoundingClientRect(),vis=Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0));
+      const inView=vis>=innerHeight*0.5||(r.height>0&&vis/r.height>=0.6);
+      if(!inView){delete since[id];continue}
+      since[id]=since[id]||now;
+      if(now-since[id]>=1500){seen.add(id);send(id)}
+    }
+    if(seen.size===Object.keys(names).length) clearInterval(tick);
+  },500);
+})();
+</script>
 </body>
 </html>
