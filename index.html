@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mudit Marwaha</title>
+<meta name="claude:search" content="A personal portfolio website for a computer science student at a university who is aiming at associate product manager roles. It has a high-level résumé with a PDF download, internships, projects, coursework grouped by area, and interests. Clean white layout with a transit-map diagram at the top, a central Me interchange with colored lines and stops for each section, like a personal homepage or online CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#0f1a2e,#e8ecf3);--mute:light-dark(#5a6478,#9aa4b6);
+--line:light-dark(#e4e8ef,#232a36);--panel:light-dark(#f5f7fa,#151a22);
+--navy:light-dark(#011f5b,#8fb0ff);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a;--teal:#00a3ad;--violet:#7b3fe4;
+--amberText:light-dark(#9a6a00,#ffc940);--blueText:light-dark(#0a5cff,#6f9dff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:800}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:19px;font-weight:700;line-height:1.3}
+p{margin:0}
+ul{margin:0;padding-left:18px}
+li+li{margin-top:4px}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+nav b{font-weight:800;margin-right:auto}
+nav .links{display:flex;gap:4px;flex-wrap:wrap}
+nav .links a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+nav .links a:hover,nav .links a:focus-visible{background:var(--panel)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px);letter-spacing:-.01em}
+.hero .role{font-size:clamp(20px,2.4vw,26px);font-weight:600;color:var(--navy);margin:14px 0 18px}
+.hero .bio{font-size:17px;color:var(--mute);max-width:52ch}
+.hero .bio+.bio{margin-top:12px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;font:600 16px Figtree,system-ui,sans-serif;text-decoration:none;border:2px solid var(--ink);background:none;color:inherit;cursor:pointer}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.map{width:100%;height:auto;display:block}
+.map text{font:800 19px Figtree,sans-serif;fill:var(--ink)}
+.map .st{font-weight:500;font-size:17px}
+.map .me{font-size:28px}
+.map a circle{transition:fill .2s}
+.map a:hover circle,.map a:focus-visible circle{fill:currentColor}
+.map a:focus-visible{outline:none}
+.map a:hover text,.map a:focus-visible text{text-decoration:underline}
+@media(prefers-reduced-motion:reduce){.map a circle{transition:none}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+
+/* sections */
+.head{display:flex;align-items:center;gap:16px;margin-bottom:clamp(24px,3vw,40px);flex-wrap:wrap}
+.head .dot{width:22px;height:22px;border:5px solid currentColor;background:var(--bg)}
+.head h2{color:var(--ink)}
+.head p{color:var(--mute);flex-basis:100%;max-width:62ch}
+.alt{background:var(--panel)}
+.alt .head .dot{background:var(--panel)}
+.when{font-size:15px;color:var(--mute)}
+
+/* resume */
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:20px;margin-bottom:clamp(28px,4vw,44px)}
+.figs div{border-top:4px solid var(--red);padding-top:10px;color:var(--mute);font-size:15px}
+.figs strong{display:block;font-size:clamp(32px,4vw,44px);line-height:1.05;color:var(--ink);font-weight:800}
+.cv{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.cv h3.t{font-size:15px;color:var(--mute);font-weight:600;margin:0 0 10px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.cv .blk{margin-bottom:28px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:4px 16px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid var(--line);text-decoration:none}
+a.row:hover b,a.row:focus-visible b{text-decoration:underline}
+.row b{font-weight:700}
+.row span{color:var(--mute);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+.dl{display:flex;flex-direction:column;gap:8px;align-items:flex-start;margin-top:28px}
+.dl small{color:var(--mute);font-size:13px}
+@media(max-width:820px){.cv{grid-template-columns:1fr}}
+
+/* internships timeline */
+.tl{position:relative;padding-left:44px}
+.tl::before{content:"";position:absolute;left:13px;top:8px;bottom:8px;width:8px;border-radius:4px;background:var(--blue)}
+.job{position:relative;padding-bottom:40px}
+.job:last-child{padding-bottom:0}
+.job::before{content:"";position:absolute;left:-40px;top:2px;width:22px;height:22px;border-radius:50%;background:var(--panel);border:5px solid var(--blue)}
+.job .when{font-weight:600;color:var(--blueText)}
+.job .role{color:var(--mute);margin:2px 0 10px}
+.job ul{max-width:75ch}
+.impact{display:flex;gap:16px 36px;flex-wrap:wrap;margin-top:16px}
+.impact div{font-size:14px;color:var(--mute);max-width:22ch}
+.impact strong{display:block;font-size:30px;color:var(--ink);line-height:1.1}
+
+/* projects & coursework */
+.area{padding-top:clamp(24px,3vw,36px);margin-top:clamp(24px,3vw,36px);border-top:1px solid var(--line)}
+.area:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.area>header{display:flex;gap:12px 24px;align-items:baseline;flex-wrap:wrap;margin-bottom:18px}
+.area>header h3{font-size:clamp(24px,3vw,30px);font-weight:800;display:flex;align-items:center;gap:12px}
+.area>header h3::before{content:"";width:16px;height:16px;border-radius:50%;border:4px solid var(--ink);background:var(--bg)}
+.area .chips{margin-bottom:18px}
+.area .chips span{border-color:var(--amber)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.card .when{color:var(--amberText);font-weight:600}
+.card ul{color:var(--mute)}
+.card .lead{font-weight:600}
+.logo{display:inline-flex;align-items:center;align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:6px}
+.logo img{height:30px;width:auto;max-width:180px;display:block}
+.logo.dark{background:#0d3b66}
+.area>header .logo{margin:0}
+.job .logo{margin-bottom:10px}
+.card .org{font-weight:700;font-size:15px}
+
+.blurb{color:var(--mute);font-style:italic;max-width:75ch;margin-bottom:12px}
+.card .blurb{margin:0}
+.cw{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:20px}
+.cw .card h3{font-size:24px;font-weight:800;display:flex;align-items:center;gap:12px}
+.cw .card h3::before{content:"";width:14px;height:14px;border-radius:50%;border:4px solid var(--violet);background:var(--bg)}
+.clist{display:flex;flex-direction:column}
+.clist div{display:flex;flex-wrap:wrap;gap:2px 12px;padding:9px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.clist div:last-child{border-bottom:0}
+.clist code{font:600 14px Figtree,sans-serif;color:var(--mute);flex:none;width:104px}
+.minor{font-weight:700;color:var(--violet)}
+.more{font-weight:600;color:var(--teal);margin-top:8px;display:inline-flex;min-height:44px;align-items:center}
+.ext{display:flex;flex-direction:column;gap:2px;padding:12px 14px;margin-top:10px;border:1px solid var(--line);background:var(--panel);border-radius:10px;text-decoration:none}
+.ext:hover b,.ext:focus-visible b{text-decoration:underline}
+.ext span{color:var(--mute);font-size:15px}
+.sub-h{font-size:16px;font-weight:700;margin-top:14px}
+.clist span{flex:1 1 180px}
+
+/* interests */
+.alt .card{background:var(--bg)}
+.card .clist{margin-top:6px}
+.card .tag{font-size:14px;color:var(--teal);font-weight:700}
+
+/* contact */
+.contact{background:var(--navy);color:light-dark(#fff,#0e1116)}
+.contact .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.contact .btn{border-color:currentColor}
+.contact .btn.solid{background:light-dark(#fff,#0e1116);color:var(--navy);border-color:transparent}
+.contact p{margin-top:12px;opacity:.85}
+footer{padding:20px max(5vw,16px);color:var(--mute);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <b>Mudit Marwaha</b>
+  <div class="links">
+    <a href="#resume"><span class="dot" style="background:var(--red)"></span>Résumé</a>
+    <a href="#internships"><span class="dot" style="background:var(--blue)"></span>Internships</a>
+    <a href="#projects"><span class="dot" style="background:var(--amber)"></span>Projects</a>
+    <a href="#coursework"><span class="dot" style="background:var(--violet)"></span>Coursework</a>
+    <a href="#interests"><span class="dot" style="background:var(--teal)"></span>Interests</a>
+    <a href="#contact"><span class="dot" style="background:var(--green)"></span>Contact</a>
+  </div>
+</div></nav>
+
+<header class="band hero"><div class="wrap">
+  <div>
+    <h1>Mudit Marwaha</h1>
+    <p class="role">Associate Product Manager</p>
+    <p class="bio">Mudit Marwaha is a senior at the University of Pennsylvania, currently based in Philadelphia, PA.</p>
+    <p class="bio">Mudit studies computer science at Penn Engineering (BSE and MSE) with minors in Statistics and Data Science from The Wharton School and Mathematics from the College of Arts &amp; Sciences. Recent work spans AI products, from dealer insights at Capital One to a chatbot for SEPTA operators.</p>
+    <div class="cta">
+      <a class="btn solid" href="#resume">View résumé</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </div>
+  <svg class="map" viewBox="0 0 700 560" role="img" aria-label="A transit map with a Me interchange at the center. Lines run out to Résumé; to Internships via Supervisor of Elections, Nuoa.io and Capital One; to Projects via AWS, AT&amp;T and Penn Engineering; to Coursework via CS, Statistics, Math, AI and Product; to Interests via Sprint football and Language and culture; and to Contact.">
+    <g id="hub"></g>
+    <rect x="284" y="242" width="92" height="56" rx="28" fill="var(--bg)" stroke="var(--ink)" stroke-width="6"/>
+    <text x="330" y="279" class="me" text-anchor="middle">Me</text>
+  </svg>
+</div></header>
+
+<section id="resume" class="band"><div class="wrap">
+  <div class="head" style="color:var(--red)"><span class="dot"></span><h2>Résumé</h2></div>
+  <div class="figs">
+    <div><strong>3.95</strong>MSE GPA, Computer Science</div>
+    <div><strong>3.82</strong>BSE GPA, Computer Science</div>
+    <div><strong>3</strong>internships</div>
+    <div><strong>9</strong>projects</div>
+  </div>
+  <div class="cv">
+    <div>
+      <div class="blk">
+        <h3 class="t">Education</h3>
+        <div class="row"><b>University of Pennsylvania, School of Engineering &amp; Applied Science</b></div>
+        <div class="row"><b>MSE in Computer Science</b><span>Aug 2025 – May 2027</span></div>
+        <div class="row"><b>BSE in Computer Science</b><span>Aug 2023 – May 2027</span></div>
+        <div class="row"><b>Minor in Statistics and Data Science</b><span>The Wharton School</span></div>
+        <div class="row"><b>Minor in Mathematics</b><span>College of Arts &amp; Sciences</span></div>
+      </div>
+      <div class="blk">
+        <h3 class="t">Experience</h3>
+        <div id="cvExp"></div>
+      </div>
+      <div class="blk">
+        <h3 class="t">Projects</h3>
+        <div id="cvProj"></div>
+      </div>
+    </div>
+    <div>
+      <div class="blk">
+        <h3 class="t">Technical tools</h3>
+        <div class="chips" id="tools"></div>
+      </div>
+      <div class="blk">
+        <h3 class="t">Also</h3>
+        <a class="row" href="#languages"><b>Spanish Language Certificate</b><span>5 Spanish courses</span></a>
+        <a class="row" href="#sprint-football"><b>Penn Sprint Football, NCAA D-I</b><span>2025 – 2027</span></a>
+      </div>
+      <div class="dl">
+        <a class="btn solid" id="pdf" href="Mudit_Marwaha_Resume.pdf" download="Mudit_Marwaha_Resume.pdf">Download résumé (PDF)</a>
+        <small id="pdfMsg">Mudit_Marwaha_Resume.pdf · 119 KB</small>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="internships" class="band alt"><div class="wrap">
+  <div class="head" style="color:var(--blue)"><span class="dot"></span><h2>Internships</h2></div>
+  <div class="tl" id="tl"></div>
+</div></section>
+
+<section id="projects" class="band"><div class="wrap">
+  <div class="head" style="color:var(--amber)"><span class="dot"></span><h2>Projects</h2></div>
+  <div id="proj"></div>
+</div></section>
+
+<section id="coursework" class="band alt"><div class="wrap">
+  <div class="head" style="color:var(--violet)"><span class="dot"></span><h2>Coursework</h2></div>
+  <div class="cw" id="cw"></div>
+</div></section>
+
+<section id="interests" class="band"><div class="wrap">
+  <div class="head" style="color:var(--teal)"><span class="dot"></span><h2>Interests</h2></div>
+  <div class="grid" id="int"></div>
+</div></section>
+
+<section id="contact" class="band contact"><div class="wrap">
+  <div>
+    <h2>Let's talk.</h2>
+    <p>Email: muditm@engineering.upenn.edu</p>
+  </div>
+  <div class="cta" style="margin:0">
+    <a class="btn solid" href="mailto:muditm@engineering.upenn.edu">Email me</a>
+    <a class="btn" href="https://www.linkedin.com/in/mudit-marwaha" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</div></section>
+
+<footer>© 2026 Mudit Marwaha · Philadelphia, PA</footer>
+
+<script>
+{
+const jobs=[
+  {id:"capital-one",co:"Capital One",logo:"capone.svg",role:"Product Development Internship Program",when:"May – Aug 2026",
+   bio:"A U.S. bank known for credit cards, auto loans and consumer banking, run as a technology-first company.",
+   pts:["Developed an AI insights tool that identifies selling points from customer browsing sessions on car dealership websites, using behavioral tagging data.",
+        "Integrated insights across three platforms (Capital One Auto Navigator, Dealer Website Tools and Digital Retail Solutions), reaching 15,000+ dealerships and supporting millions of user interactions.",
+        "Pinpointed high-value customer behaviors, cutting lead qualification time in pilot dealerships by 30% and supporting higher dealer conversion rates."],
+   kpi:[["15,000+","dealerships reached"],["30%","faster lead qualification in pilots"]]},
+  {id:"nuoa",co:"Nuoa.io",logo:"nuoa.png",role:"Software Engineering Intern",where:"Ho Chi Minh City, through Penn's GRIP program",when:"May – Aug 2025",
+   bio:"A Vietnam-based climate tech startup whose platform helps businesses in Asia track greenhouse gas emissions and manage their carbon footprint.",
+   pts:["Created an AI chatbot with React and AWS (Lambda, WebSocket, DynamoDB) that handles 1,000+ queries a week.",
+        "Completed 20+ Jira tickets in Scrum sprints focused on CI stability and backend deployment automation.",
+        "Refactored the AWS deployment pipeline to support modular Lambda functions, cutting build times by 15%."],
+   kpi:[["1,000+","chatbot queries a week"],["15%","faster builds"]]},
+  {id:"supervisor-of-elections",co:"Broward County Supervisor of Elections",logo:"broward.png",dark:1,role:"Software Engineering Intern",when:"May – Aug 2024",
+   bio:"Runs elections for Broward County, Florida: more than 1.2 million voters across 345 precincts.",
+   pts:["Built an email delivery system with the SendGrid API and Postman to send ballot updates to 1,000,000+ voters.",
+        "Used the Google Maps Distance Matrix API to generate 350+ customized election guides for precincts.",
+        "Automated daily ingestion of 5,000+ registrations in Python, with upload and validation to a SQL database."],
+   kpi:[["1M+","voters reached"],["5,000+","registrations ingested daily"]]}
+];
+// Projects, grouped by partner. The first three groups are stops on the map.
+const projGroups=[
+  {id:"aws",name:"Amazon Web Services",logo:"aws.svg",bio:"Amazon's cloud computing business, offering on-demand computing, storage and AI services such as Amazon Bedrock.",
+   projects:[{name:"AI Emergency Response Tool for SEPTA",when:"Aug 2026 – May 2027",
+     note:"SEPTA, the Southeastern Pennsylvania Transportation Authority, runs Philadelphia's buses, trolleys, subways and regional rail.",
+     pts:["Worked with AWS technical mentors to architect an AI chatbot on Amazon Bedrock and S3 that ingests 500+ unstructured operating manuals.","Cut information retrieval time by 40% for operators overseeing 2,300+ vehicles and 700,000+ customers.","Engineered serverless backends on AWS Lambda, using Kiro's agentic coding to process 1,000+ simulated queries and speed development by 25%."]}]},
+  {id:"att",name:"AT&T",logo:"att.svg",bio:"The U.S. telecommunications company. Its Technology Academy introduces students to technology careers through lessons and sessions with AT&T experts.",
+   projects:[{name:"AT&T Technology Academy",when:"Jul – Aug 2024",
+     pts:["Earned a selective certificate in Cloud Computing, Agile Software Development (CI/CD) and Machine Learning.","Containerized and deployed with Docker in cloud-native environments.","Built Jira story boards, used the GitHub–Jira integration and wrote mock product review documents."]}]},
+  {id:"tracit",name:"Transnational Alliance to Combat Illicit Trade",logo:"tracit.png",bio:"A business-led nonprofit, launched in 2017, that works with governments and international bodies to reduce the harm of illicit trade.",
+   projects:[{name:"Illicit Trade Index",when:"May 2022 – Aug 2023",
+     pts:["Developed an illicit trade index for 84 nations with NumPy, enabling comparative economic analysis.","Automated data pipelines in Pandas for aggregation and visualization across 12+ published reports.","Prototyped dashboards and presentation flows in Figma and Tableau."]}]},
+  {id:"penn",name:"Penn Engineering",logo:"penn-engineering.png",bio:"The University of Pennsylvania's School of Engineering and Applied Science.",
+   projects:[
+    {name:"PennOS",when:"Fall 2026 · CIS 5480",lead:"A UNIX-like operating system",
+     link:["https://www.engineering.upenn.edu/~cis5480/26fa/projects/pennos/","Project spec"],
+     pts:["Built a UNIX-like operating system in C that runs as a guest inside a single host process, with each process as a scheduled thread.","Implemented the kernel and its system calls for spawning, waiting on, signaling and killing processes, plus a priority scheduler with three levels driven by a 100 ms clock tick.","Integrated the PennFAT file system and a shell with job control, redirection and built-ins."]},
+    {name:"RISC-V processor",when:"Spring 2026 · CIS 5710",lead:"A pipelined CPU built in SystemVerilog",
+     pts:["Built a RISC-V processor in SystemVerilog, step by step: a divider and carry-lookahead adder, then single-cycle, multicycle and pipelined datapaths.","Extended the pipeline to fetch instructions and data over an AXI4-Lite memory interface, handling branch mispredicts and memory latency.","Finished with a cache in front of memory, verified against RISC-V test suites with Python testbenches."]},
+    {name:"The Reviewer Network",when:"Spring 2026 · NETS 1500",lead:"Graph analytics and recommendations on 568,000 Amazon reviews",
+     pts:["Built a Java desktop app modeling the Amazon Fine Foods dataset (Stanford SNAP) as a bipartite user–product graph weighted by star rating.","Owned graph construction, the bipartite graph model and the network statistics module (degree distributions, top reviewers and products).","Team features include a TF-IDF product search engine and a Personalized PageRank recommender."]},
+    {name:"News Headline Classifier",when:"Spring 2025 · CIS 5190",lead:"Telling Fox from NBC headlines with transformers",
+     pts:["Scraped 3,800+ headlines from Fox and NBC with BeautifulSoup and 10 parallel workers, then built a stratified 85/15 train-test split.","Compared fine-tuned BERT and DistilBERT, and showed that classic preprocessing (stopword removal, augmentation) hurt transformer accuracy by up to 5.7%.","Tuned DistilBERT with Optuna and 5-fold cross-validation to reach 86.2% accuracy, beating BERT (84.2%)."]},
+    {name:"Smart Skill Extractor",when:"Spring 2025 · CIS 3500",lead:"An AI Chrome extension matching résumés to job postings",
+     pts:["Built a Chrome extension that extracts and categorizes 50+ skills per résumé and Handshake job posting.","Integrated the ChatGPT API for semantic analysis, reaching 90% on skill-job match scoring across test cases.","Designed a responsive UI with Vite and TypeScript, cutting load time by 40%."]},
+    {name:"Diamond Data",when:"Spring 2025 · CIS 5500",lead:"A data platform for custom MLB player metrics",
+     pts:["Built a .NET API and JavaScript dashboard surfacing custom metrics for 5,000+ MLB player profiles.","Engineered 10+ Python and SQL ETL pipelines for cleaning, entity mapping and bulk ingestion across 7 tables.","Defined the product spec to bring 13M+ data points into a PostgreSQL database on AWS EC2."]}]}
+];
+// Coursework: [code, title]
+const courseAreas=[
+  {id:"cs",name:"CS",courses:[
+    ["CIS 1200","Programming Languages & Techniques I"],["CIS 1210","Programming Languages & Techniques II"],
+    ["CIS 1600","Mathematical Foundations of Computer Science"],["CIS 2400","Introduction to Computer Systems"],
+    ["CIS 2620","Automata, Computability & Complexity"],["CIS 3200","Introduction to Algorithms"],
+    ["CIS 3500","Software Design & Engineering"],["CIS 5500","Database & Information Systems"],
+    ["CIS 5710","Computer Organization & Design"],["CIS 5480","Operating Systems Design & Implementation"],
+    ["CIS 4000/4010","Senior Project"]]},
+  {id:"statistics",name:"Statistics",sub:"Minor in Statistics and Data Science",school:"The Wharton School",courses:[
+    ["STAT 4300","Probability"],["STAT 4310","Statistical Inference"],
+    ["STAT 5710","Modern Data Mining"],["STAT 4700","Data Analytics & Statistical Computing"],
+    ["STAT 5920","Community Data Science"]]},
+  {id:"math",name:"Math",sub:"Minor in Mathematics",school:"College of Arts & Sciences",courses:[
+    ["MATH 1410","Calculus II"],["MATH 2400","Calculus III"],["MATH 3120","Linear Algebra"]]},
+  {id:"ai",name:"AI",courses:[
+    ["CIS 5190","Applied Machine Learning"],["CIS 5450","Big Data Analytics"],
+    ["CIS 5210","Artificial Intelligence"]]},
+  {id:"product",name:"Product",courses:[
+    ["CIS 5120","Introduction to Human-Computer Interaction"],["EAS 5450","Engineering Entrepreneurship I"],
+    ["NETS 1500","Markets & Social Systems on the Internet"]]}
+];
+const spanish=[
+  ["SPAN 0400","Intermediate Spanish II"],["SPAN 1000","Advanced Spanish"],
+  ["SPAN 0800","Spanish Conversation"],["SPAN 1210","Spanish for the Professions"],["SPAN 1800","Texts and Contexts"]];
+const interests=[
+  {id:"sprint-football",name:"Sprint football",tag:"Penn Sprint Football · Aug 2025 – May 2027",
+   pts:["NCAA Division I varsity student-athlete for two years, mainly at slot receiver and cornerback.","25–30 hours a week during the CSFL season on strength and conditioning, film review and live practice."],
+   extra:{links:[["https://pennathletics.com/sports/sprint-football","Penn Sprint Football","The official team page on Penn Athletics, with the roster and schedule."]]}},
+  {id:"languages",name:"Hispanic Studies",tag:"Spanish Language Certificate",
+   pts:["Earned A grades across five Spanish courses."],courses:spanish},
+  {id:"grip",name:"GRIP: Sustainable Development in Ho Chi Minh City",tag:"Penn Abroad · Vietnam · Summer 2025",pts:[],
+   extra:{text:"Penn's Global Research and Internship Program places students in summer internships abroad for 8 to 12 weeks. The Ho Chi Minh City track pairs work at a local company with living in the city and taking in Vietnamese daily life.",
+     link:["#nuoa","My placement: software engineering intern at Nuoa.io"],
+     role:"Penn Abroad Ambassador and PAL, 2025–2027",
+     links:[
+      ["https://global.upenn.edu/pennabroad/people/mudit-marwaha/","My Penn Abroad profile","My summer at Nuoa.io, travels to Nha Trang, Hanoi and Ha Long Bay, and advice on language barriers and making friends abroad."],
+      ["https://global.upenn.edu/pennabroad/hard-work-and-homelet/","Hard Work and Homelet · July 2025","My Penn Abroad blog post on morning omelets with fellow Nuoa interns, and how they became a support system far from home."]]}}
+];
+const tools=["AWS","Claude","Docker","Figma","Gemini","GitHub","Google Analytics","Google Cloud","Java","Jira","Google / Microsoft Suite","Python","Snowflake","SQL","Tableau","Trello","VS Code"];
+
+// Transit map. Each line: href, end label, colour, path, end station, end label [x,y,anchor],
+// stop label placement (side 1 right, -1 left, 0 above), stops [x,y,label,href,label below the line]
+const spokes=[
+  {h:"#resume",l:"Résumé",c:"var(--red)",d:"M330 270 L260 200 V70",e:[260,70],t:[260,44,"middle"],stops:[]},
+  {h:"#internships",l:"Internships",c:"var(--blue)",d:"M330 270 L400 200 V40",e:[400,40],t:[424,47,"start"],side:1,
+   stops:[[400,170,"Supervisor of Elections","#supervisor-of-elections"],[400,130,"Nuoa.io","#nuoa"],[400,90,"Capital One","#capital-one"]]},
+  {h:"#projects",l:"Projects",c:"var(--amber)",d:"M330 270 H675",e:[675,270],t:[688,312,"end"],side:0,
+   stops:[[450,270,"AWS","#aws"],[525,270,"AT&T","#att",1],[605,270,"Penn Engineering","#penn"]]},
+  {h:"#coursework",l:"Coursework",c:"var(--violet)",d:"M330 270 L390 330 V536",e:[390,536],t:[414,543,"start"],side:1,
+   stops:[[390,360,"CS","#cs"],[390,394,"Statistics","#statistics"],[390,428,"Math","#math"],[390,462,"AI","#ai"],[390,496,"Product","#product"]]},
+  {h:"#interests",l:"Interests",c:"var(--teal)",d:"M330 270 L270 330 V520",e:[270,520],t:[246,527,"end"],side:-1,
+   stops:[[270,390,"Sprint football","#sprint-football"],[270,450,"Language & culture","#languages"]]},
+  {h:"#contact",l:"Contact",c:"var(--green)",d:"M330 270 H160 L110 220",e:[110,220],t:[110,192,"middle"],stops:[]}];
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const $=id=>document.getElementById(id);
+const stopLabel=(s,x,y,l,below)=>s.side===0
+  ?`<text class="st" x="${x}" y="${below?y+32:y-20}" text-anchor="middle">${esc(l)}</text>`
+  :`<text class="st" x="${x+20*s.side}" y="${y+6}" text-anchor="${s.side>0?"start":"end"}">${esc(l)}</text>`;
+$("hub").innerHTML=spokes.map(s=>`<path d="${s.d}" fill="none" stroke="${s.c}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>`).join("")
+ +spokes.map(s=>s.stops.map(([x,y,l,h,b])=>`<a href="${h}" style="color:${s.c}"><circle cx="${x}" cy="${y}" r="8" fill="var(--bg)" stroke="var(--ink)" stroke-width="4"/>${stopLabel(s,x,y,l,b)}</a>`).join("")
+   +`<a href="${s.h}" style="color:${s.c}"><circle cx="${s.e[0]}" cy="${s.e[1]}" r="15" fill="var(--bg)" stroke="var(--ink)" stroke-width="5"/><text x="${s.t[0]}" y="${s.t[1]}" text-anchor="${s.t[2]}">${esc(s.l)}</text></a>`).join("");
+
+const logo=(o,alt)=>o.logo?`<span class="logo${o.dark?" dark":""}"><img src="logos/${o.logo}" alt="${esc(alt)} logo" loading="lazy"></span>`:"";
+const list=pts=>`<ul>${pts.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`;
+const courseRows=cs=>`<div class="clist">${cs.map(([c,t])=>`<div><code>${esc(c)}</code><span>${esc(t)}</span></div>`).join("")}</div>`;
+$("cvExp").innerHTML=jobs.map(j=>`<a class="row" href="#${j.id}"><b>${esc(j.co)}</b><span>${esc(j.role)} · ${esc(j.when)}</span></a>`).join("");
+// Résumé project list: [name, company, section it links to]
+const cvProj=[
+  ["AI Emergency Response Tool for SEPTA","Amazon Web Services","aws"],
+  ["AT&T Technology Academy","AT&T","att"],
+  ["Illicit Trade Index","Transnational Alliance to Combat Illicit Trade","tracit"],
+  ["Various class projects (6)","Penn Engineering","penn"]];
+$("cvProj").innerHTML=cvProj.map(([n,c,a])=>`<a class="row" href="#${a}"><b>${esc(n)}</b><span>${esc(c)}</span></a>`).join("");
+$("tools").innerHTML=tools.map(s=>`<span>${esc(s)}</span>`).join("");
+$("tl").innerHTML=jobs.map(j=>`<div class="job" id="${j.id}">${logo(j,j.co)}<div class="when">${esc(j.when)}</div><h3>${esc(j.co)}</h3><div class="role">${esc(j.role)}${j.where?` · <a href="#grip">${esc(j.where)}</a>`:""}</div><p class="blurb">${esc(j.bio)}</p>${list(j.pts)}<div class="impact">${j.kpi.map(k=>`<div><strong>${esc(k[0])}</strong>${esc(k[1])}</div>`).join("")}</div></div>`).join("");
+// Partner projects (one card each) share a single row; Penn Engineering keeps its own group.
+const projCard=(p,g)=>`<article class="card"${g?` id="${g.id}"`:""}>${g?logo(g,g.name):""}<div class="when">${esc(p.when)}</div>${g?`<p class="org">${esc(g.name)}</p>`:""}<h3>${esc(p.name)}</h3>${p.lead?`<p class="lead">${esc(p.lead)}</p>`:""}${g?`<p class="blurb">${esc(g.bio)}</p>`:""}${p.note?`<p class="blurb">${esc(p.note)}</p>`:""}${list(p.pts)}${p.link?`<a class="more" href="${p.link[0]}" target="_blank" rel="noopener" style="color:var(--amberText)">${esc(p.link[1])} ↗</a>`:""}</article>`;
+const partners=projGroups.filter(g=>g.id!=="penn"),penn=projGroups.find(g=>g.id==="penn");
+$("proj").innerHTML=`<section class="area"><div class="grid">${partners.map(g=>g.projects.map(p=>projCard(p,g)).join("")).join("")}</div></section>`
+ +`<section class="area" id="${penn.id}"><header>${logo(penn,penn.name)}<h3>${esc(penn.name)}</h3></header><p class="blurb">${esc(penn.bio)}</p><div class="grid">${penn.projects.map(p=>projCard(p)).join("")}</div></section>`;
+$("cw").innerHTML=courseAreas.map(a=>`<section class="card" id="${a.id}"><h3>${esc(a.name)}</h3>${a.sub?`<p class="minor">${esc(a.sub)}${a.school?` · ${esc(a.school)}`:""}</p>`:""}${courseRows(a.courses)}</section>`).join("");
+$("int").innerHTML=interests.map(p=>`<article class="card" id="${p.id}"><div class="tag">${esc(p.tag)}</div><h3>${esc(p.name)}</h3>${p.pts.length?list(p.pts):""}${p.courses?courseRows(p.courses):""}${p.extra?`${p.extra.text?`<p class="blurb">${esc(p.extra.text)}</p>`:""}${p.extra.link?`<a class="more" href="${p.extra.link[0]}">${esc(p.extra.link[1])} →</a>`:""}${p.extra.role?`<p class="tag">${esc(p.extra.role)}</p>`:""}${(p.extra.links||[]).map(([u,t,d])=>`<a class="ext" href="${u}" target="_blank" rel="noopener"><b>${esc(t)} ↗</b><span>${esc(d)}</span></a>`).join("")}`:""}</article>`).join("");
+
+// Résumé download: through the downloads capability where the viewer has it, otherwise open the PDF.
+const FILE="Mudit_Marwaha_Resume.pdf",btn=$("pdf"),msg=$("pdfMsg");
+let dl;
+const ready=(window.claude?.use?window.claude.use("downloads"):Promise.resolve(null)).then(d=>dl=d,()=>dl=null);
+btn.addEventListener("click",async e=>{
+  // On a normal web host the link downloads the file itself. Inside Claude's
+  // viewer, plain downloads are blocked, so save through the downloads capability.
+  if(!window.claude?.use) return;
+  e.preventDefault();
+  try{
+    if(dl===undefined) await Promise.race([ready,new Promise(r=>setTimeout(r,1500))]);
+    if(dl){
+      const blob=await fetch(FILE).then(r=>{if(!r.ok)throw 0;return r.blob()});
+      await dl.save({filename:FILE,data:blob});
+      msg.textContent="Saved "+FILE;
+    }else{
+      const a=document.createElement("a");a.href=FILE;a.target="_blank";a.rel="noopener";a.click();
+    }
+  }catch(err){
+    if(err&&err.code==="declined"){msg.textContent="Download cancelled.";return}
+    msg.innerHTML=`Couldn't save it here. <a href="${FILE}" target="_blank" rel="noopener">Open the PDF</a> instead.`;
+  }
+});
+}
+</script>
+</body>
+</html>
