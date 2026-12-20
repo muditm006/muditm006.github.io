@@ -416,6 +416,19 @@ btn.addEventListener("click",async e=>{
 });
 }
 </script>
+<script>
+// Better referrers: a ?ref= / utm tag wins, then the browser's referrer, and
+// when both are missing, the in-app browser the visit was opened in
+// (LinkedIn, Instagram and other apps usually send no referrer at all).
+window.goatcounter={referrer:()=>{
+  const q=new URLSearchParams(location.search);
+  for(const k of ["ref","utm_source","utm_campaign","campaign","source"]){const v=q.get(k);if(v)return v}
+  if(document.referrer&&new URL(document.referrer).host!==location.host)return document.referrer;
+  const ua=navigator.userAgent,apps=[[/LinkedInApp/i,"linkedin-app"],[/Instagram/i,"instagram-app"],[/FBAN|FBAV|FB_IAB/i,"facebook-app"],[/Snapchat/i,"snapchat-app"],[/musical_ly|BytedanceWebview|TikTok/i,"tiktok-app"],[/Twitter/i,"x-app"],[/Line\//,"line-app"],[/MicroMessenger/i,"wechat-app"],[/GSA\//,"google-app"],[/Slack/i,"slack-app"],[/Discord/i,"discord-app"],[/Teams\//,"teams-app"],[/Outlook/i,"outlook-app"],[/WhatsApp/i,"whatsapp-app"]];
+  for(const [re,name] of apps)if(re.test(ua))return name;
+  return "";
+}};
+</script>
 <script data-goatcounter="https://muditm006.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
 // Section views: report a section to GoatCounter once per visit, after it has
