@@ -431,6 +431,27 @@ window.goatcounter={referrer:()=>{
 </script>
 <script data-goatcounter="https://muditm006.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
+// Time on page: count only time the tab is actually on screen, and report
+// 30 seconds, 2 minutes and 5 minutes to GoatCounter once each per visit.
+(()=>{
+  const marks=[[30,"time-30s","Stayed 30 seconds"],[120,"time-2m","Stayed 2 minutes"],[300,"time-5m","Stayed 5 minutes"]];
+  let shown=0,last=Date.now(),next=0,queue=[];
+  const send=(path,title)=>{
+    const ev={path,title,event:true};
+    if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count(ev); else queue.push(ev);
+  };
+  const tick=setInterval(()=>{
+    const now=Date.now();
+    // Cap each step so a sleeping laptop or frozen tab doesn't add time.
+    if(document.visibilityState==="visible") shown+=Math.min(now-last,2000);
+    last=now;
+    if(queue.length&&window.goatcounter&&window.goatcounter.count) while(queue.length) window.goatcounter.count(queue.shift());
+    while(next<marks.length&&shown>=marks[next][0]*1000){send(marks[next][1],marks[next][2]);next++}
+    if(next>=marks.length&&!queue.length) clearInterval(tick);
+  },1000);
+})();
+</script>
+<script>
 // Section views: report a section to GoatCounter once per visit, after it has
 // filled most of the screen (or been mostly on screen) for 1.5 seconds.
 (()=>{
